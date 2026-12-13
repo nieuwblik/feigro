@@ -77,6 +77,12 @@ function getBlogUrls() {
   return [...block.matchAll(/id:\s*'([^']+)'/g)].map(m => `/nieuws/${m[1]}`);
 }
 
+/** Plaatspagina's uit de locatiedata. */
+function getLocationUrls() {
+  const data = read('src/data/locations.ts');
+  return [...data.matchAll(/slug:\s*'([^']+)'/g)].map(m => `/dakdekker/${m[1]}`);
+}
+
 function hintFor(path, isDetail) {
   if (HINTS[path]) return HINTS[path];
   return isDetail ? DETAIL_HINT : DEFAULT_HINT;
@@ -99,6 +105,7 @@ function buildSitemap() {
   const sources = [
     ['routes', getStaticRoutes().map(path => ({ path, ...hintFor(path, false) }))],
     ['projects', getProjectUrls().map(path => ({ path, ...hintFor(path, true) }))],
+    ['locations', getLocationUrls().map(path => ({ path, changefreq: 'monthly', priority: '0.8' }))],
     ['blog', getBlogUrls().map(path => ({ path, ...hintFor(path, true) }))],
   ];
 

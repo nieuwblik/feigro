@@ -28,6 +28,7 @@ import { Route as SpoedserviceRouteImport } from './routes/spoedservice'
 import { Route as VacaturesRouteImport } from './routes/vacatures'
 import { Route as ValbeveiligingRouteImport } from './routes/valbeveiliging'
 import { Route as VveVastgoedbeheerRouteImport } from './routes/vve-vastgoedbeheer'
+import { Route as DakdekkerPlaatsRouteImport } from './routes/dakdekker/$plaats'
 import { Route as NieuwsIndexRouteImport } from './routes/nieuws/index'
 import { Route as NieuwsSlugRouteImport } from './routes/nieuws/$slug'
 import { Route as ProjectenIndexRouteImport } from './routes/projecten/index'
@@ -128,6 +129,11 @@ const VveVastgoedbeheerRoute = VveVastgoedbeheerRouteImport.update({
   path: '/vve-vastgoedbeheer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DakdekkerPlaatsRoute = DakdekkerPlaatsRouteImport.update({
+  id: '/dakdekker/$plaats',
+  path: '/dakdekker/$plaats',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NieuwsIndexRoute = NieuwsIndexRouteImport.update({
   id: '/nieuws/',
   path: '/nieuws/',
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/vacatures': typeof VacaturesRoute
   '/valbeveiliging': typeof ValbeveiligingRoute
   '/vve-vastgoedbeheer': typeof VveVastgoedbeheerRoute
+  '/dakdekker/$plaats': typeof DakdekkerPlaatsRoute
   '/nieuws/$slug': typeof NieuwsSlugRoute
   '/projecten/$slug': typeof ProjectenSlugRoute
   '/nieuws/': typeof NieuwsIndexRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/vacatures': typeof VacaturesRoute
   '/valbeveiliging': typeof ValbeveiligingRoute
   '/vve-vastgoedbeheer': typeof VveVastgoedbeheerRoute
+  '/dakdekker/$plaats': typeof DakdekkerPlaatsRoute
   '/nieuws/$slug': typeof NieuwsSlugRoute
   '/projecten/$slug': typeof ProjectenSlugRoute
   '/nieuws': typeof NieuwsIndexRoute
@@ -220,6 +228,7 @@ export interface FileRoutesById {
   '/vacatures': typeof VacaturesRoute
   '/valbeveiliging': typeof ValbeveiligingRoute
   '/vve-vastgoedbeheer': typeof VveVastgoedbeheerRoute
+  '/dakdekker/$plaats': typeof DakdekkerPlaatsRoute
   '/nieuws/$slug': typeof NieuwsSlugRoute
   '/projecten/$slug': typeof ProjectenSlugRoute
   '/nieuws/': typeof NieuwsIndexRoute
@@ -247,6 +256,7 @@ export interface FileRouteTypes {
     | '/vacatures'
     | '/valbeveiliging'
     | '/vve-vastgoedbeheer'
+    | '/dakdekker/$plaats'
     | '/nieuws/$slug'
     | '/projecten/$slug'
     | '/nieuws/'
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/vacatures'
     | '/valbeveiliging'
     | '/vve-vastgoedbeheer'
+    | '/dakdekker/$plaats'
     | '/nieuws/$slug'
     | '/projecten/$slug'
     | '/nieuws'
@@ -297,6 +308,7 @@ export interface FileRouteTypes {
     | '/vacatures'
     | '/valbeveiliging'
     | '/vve-vastgoedbeheer'
+    | '/dakdekker/$plaats'
     | '/nieuws/$slug'
     | '/projecten/$slug'
     | '/nieuws/'
@@ -323,6 +335,7 @@ export interface RootRouteChildren {
   VacaturesRoute: typeof VacaturesRoute
   ValbeveiligingRoute: typeof ValbeveiligingRoute
   VveVastgoedbeheerRoute: typeof VveVastgoedbeheerRoute
+  DakdekkerPlaatsRoute: typeof DakdekkerPlaatsRoute
   NieuwsSlugRoute: typeof NieuwsSlugRoute
   ProjectenSlugRoute: typeof ProjectenSlugRoute
   NieuwsIndexRoute: typeof NieuwsIndexRoute
@@ -464,6 +477,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VveVastgoedbeheerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dakdekker/$plaats': {
+      id: '/dakdekker/$plaats'
+      path: '/dakdekker/$plaats'
+      fullPath: '/dakdekker/$plaats'
+      preLoaderRoute: typeof DakdekkerPlaatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nieuws/': {
       id: '/nieuws/'
       path: '/nieuws'
@@ -515,6 +535,7 @@ const rootRouteChildren: RootRouteChildren = {
   VacaturesRoute: VacaturesRoute,
   ValbeveiligingRoute: ValbeveiligingRoute,
   VveVastgoedbeheerRoute: VveVastgoedbeheerRoute,
+  DakdekkerPlaatsRoute: DakdekkerPlaatsRoute,
   NieuwsSlugRoute: NieuwsSlugRoute,
   ProjectenSlugRoute: ProjectenSlugRoute,
   NieuwsIndexRoute: NieuwsIndexRoute,

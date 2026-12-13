@@ -28,6 +28,7 @@ import { Route as SpoedserviceRouteImport } from './routes/spoedservice'
 import { Route as VacaturesRouteImport } from './routes/vacatures'
 import { Route as ValbeveiligingRouteImport } from './routes/valbeveiliging'
 import { Route as VveVastgoedbeheerRouteImport } from './routes/vve-vastgoedbeheer'
+import { Route as WerkgebiedenRouteImport } from './routes/werkgebieden'
 import { Route as DakdekkerPlaatsRouteImport } from './routes/dakdekker/$plaats'
 import { Route as NieuwsIndexRouteImport } from './routes/nieuws/index'
 import { Route as NieuwsSlugRouteImport } from './routes/nieuws/$slug'
@@ -129,6 +130,11 @@ const VveVastgoedbeheerRoute = VveVastgoedbeheerRouteImport.update({
   path: '/vve-vastgoedbeheer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WerkgebiedenRoute = WerkgebiedenRouteImport.update({
+  id: '/werkgebieden',
+  path: '/werkgebieden',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DakdekkerPlaatsRoute = DakdekkerPlaatsRouteImport.update({
   id: '/dakdekker/$plaats',
   path: '/dakdekker/$plaats',
@@ -175,6 +181,7 @@ export interface FileRoutesByFullPath {
   '/vacatures': typeof VacaturesRoute
   '/valbeveiliging': typeof ValbeveiligingRoute
   '/vve-vastgoedbeheer': typeof VveVastgoedbeheerRoute
+  '/werkgebieden': typeof WerkgebiedenRoute
   '/dakdekker/$plaats': typeof DakdekkerPlaatsRoute
   '/nieuws/$slug': typeof NieuwsSlugRoute
   '/projecten/$slug': typeof ProjectenSlugRoute
@@ -201,6 +208,7 @@ export interface FileRoutesByTo {
   '/vacatures': typeof VacaturesRoute
   '/valbeveiliging': typeof ValbeveiligingRoute
   '/vve-vastgoedbeheer': typeof VveVastgoedbeheerRoute
+  '/werkgebieden': typeof WerkgebiedenRoute
   '/dakdekker/$plaats': typeof DakdekkerPlaatsRoute
   '/nieuws/$slug': typeof NieuwsSlugRoute
   '/projecten/$slug': typeof ProjectenSlugRoute
@@ -228,6 +236,7 @@ export interface FileRoutesById {
   '/vacatures': typeof VacaturesRoute
   '/valbeveiliging': typeof ValbeveiligingRoute
   '/vve-vastgoedbeheer': typeof VveVastgoedbeheerRoute
+  '/werkgebieden': typeof WerkgebiedenRoute
   '/dakdekker/$plaats': typeof DakdekkerPlaatsRoute
   '/nieuws/$slug': typeof NieuwsSlugRoute
   '/projecten/$slug': typeof ProjectenSlugRoute
@@ -256,6 +265,7 @@ export interface FileRouteTypes {
     | '/vacatures'
     | '/valbeveiliging'
     | '/vve-vastgoedbeheer'
+    | '/werkgebieden'
     | '/dakdekker/$plaats'
     | '/nieuws/$slug'
     | '/projecten/$slug'
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/vacatures'
     | '/valbeveiliging'
     | '/vve-vastgoedbeheer'
+    | '/werkgebieden'
     | '/dakdekker/$plaats'
     | '/nieuws/$slug'
     | '/projecten/$slug'
@@ -308,6 +319,7 @@ export interface FileRouteTypes {
     | '/vacatures'
     | '/valbeveiliging'
     | '/vve-vastgoedbeheer'
+    | '/werkgebieden'
     | '/dakdekker/$plaats'
     | '/nieuws/$slug'
     | '/projecten/$slug'
@@ -335,6 +347,7 @@ export interface RootRouteChildren {
   VacaturesRoute: typeof VacaturesRoute
   ValbeveiligingRoute: typeof ValbeveiligingRoute
   VveVastgoedbeheerRoute: typeof VveVastgoedbeheerRoute
+  WerkgebiedenRoute: typeof WerkgebiedenRoute
   DakdekkerPlaatsRoute: typeof DakdekkerPlaatsRoute
   NieuwsSlugRoute: typeof NieuwsSlugRoute
   ProjectenSlugRoute: typeof ProjectenSlugRoute
@@ -477,6 +490,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VveVastgoedbeheerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/werkgebieden': {
+      id: '/werkgebieden'
+      path: '/werkgebieden'
+      fullPath: '/werkgebieden'
+      preLoaderRoute: typeof WerkgebiedenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dakdekker/$plaats': {
       id: '/dakdekker/$plaats'
       path: '/dakdekker/$plaats'
@@ -535,6 +555,7 @@ const rootRouteChildren: RootRouteChildren = {
   VacaturesRoute: VacaturesRoute,
   ValbeveiligingRoute: ValbeveiligingRoute,
   VveVastgoedbeheerRoute: VveVastgoedbeheerRoute,
+  WerkgebiedenRoute: WerkgebiedenRoute,
   DakdekkerPlaatsRoute: DakdekkerPlaatsRoute,
   NieuwsSlugRoute: NieuwsSlugRoute,
   ProjectenSlugRoute: ProjectenSlugRoute,

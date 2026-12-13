@@ -33,6 +33,7 @@ const HINTS = {
   '/projecten': { changefreq: 'weekly', priority: '0.8' },
   '/nieuws': { changefreq: 'weekly', priority: '0.7' },
   '/over-ons': { changefreq: 'monthly', priority: '0.7' },
+  '/werkgebieden': { changefreq: 'weekly', priority: '0.9' },
   '/contact': { changefreq: 'monthly', priority: '0.7' },
   '/vacatures': { changefreq: 'monthly', priority: '0.5' },
 };

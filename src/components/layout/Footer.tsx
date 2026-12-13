@@ -11,6 +11,9 @@ import footerImg2 from '@/assets/epdm-dakbedekking.webp';
 import footerImg3 from '@/assets/dakdekker-werk.webp';
 import footerImg4 from '@/assets/dak-valbeveiliging-montage.webp';
 import { locations } from '@/data/locations';
+
+/** Alleen de focussteden in de footer; alle overige plaatsen staan op /werkgebieden. */
+const FOOTER_CITIES = ['hoorn', 'purmerend', 'alkmaar', 'lelystad', 'almere'];
 import feigroLogoKleur from '@/assets/feigro-logo-kleur-nieuw.webp';
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -138,7 +141,10 @@ export const Footer = () => {
             items: resources
           }, {
             title: 'WERKGEBIED',
-            items: locations.map(l => ({ name: `Dakdekker ${l.name}`, href: `/dakdekker/${l.slug}` }))
+            items: [
+              ...FOOTER_CITIES.map(slug => locations.find(l => l.slug === slug)).filter((l): l is NonNullable<typeof l> => !!l).map(l => ({ name: `Dakdekker ${l.name}`, href: `/dakdekker/${l.slug}` })),
+              { name: `Alle werkgebieden (${locations.length}) →`, href: '/werkgebieden' },
+            ]
           }].map((col, i) => <FadeIn key={col.title} delay={0.1 + i * 0.05} className="w-full lg:w-auto">
 
             <div className="text-left">

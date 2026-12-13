@@ -22,7 +22,7 @@ export const Route = createFileRoute('/dakdekker/$plaats')({
       canonicalUrl: path,
       breadcrumbs: [
         { label: 'Home', href: '/' },
-        { label: 'Diensten', href: '/diensten' },
+        { label: 'Werkgebieden', href: '/werkgebieden' },
         { label: `Dakdekker ${location.name}`, href: path },
       ],
       structuredData: [

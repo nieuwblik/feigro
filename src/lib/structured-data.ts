@@ -21,7 +21,7 @@ import {
 } from '@/types/seo';
 import { FAQItem } from '@/types';
 import { getBaseUrl, getSiteName } from './seo-utils';
-import { GOOGLE_BUSINESS_PROFILE_URL } from './business-profile';
+import { BUSINESS_ADDRESS, GOOGLE_BUSINESS_PROFILE_URL } from './business-profile';
 
 const BASE_URL = getBaseUrl();
 const SITE_NAME = getSiteName();
@@ -41,11 +41,10 @@ const PHONE = '+31613731303';
 const SAME_AS: string[] = [GOOGLE_BUSINESS_PROFILE_URL];
 
 /**
- * Geocode van Kruitmolen 28c, 1601 MC Enkhuizen (het echte vestigingsadres,
- * zie het adres hieronder). Vervang door de exacte Google Business Profile-
- * geocode zodra die geverifieerd is.
+ * Geocode van De Zwaan 40, 1601 MS Enkhuizen, overeenkomstig het adres
+ * in BUSINESS_ADDRESS. Bron: OpenStreetMap/Nominatim, huisnummerniveau.
  */
-const GEO = { latitude: 52.7025, longitude: 5.2903 };
+const GEO = { latitude: 52.6937925, longitude: 5.2647477 };
 
 /**
  * Generate Organization schema for homepage/about
@@ -68,9 +67,9 @@ export function generateOrganizationSchema(): OrganizationSchema {
     },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Kruitmolen 28c',
-      postalCode: '1601 MC',
-      addressLocality: 'Enkhuizen',
+      streetAddress: BUSINESS_ADDRESS.street,
+      postalCode: BUSINESS_ADDRESS.postalCode,
+      addressLocality: BUSINESS_ADDRESS.city,
       addressRegion: 'Noord-Holland',
       addressCountry: 'NL'
     }
@@ -303,9 +302,9 @@ export function generateLocalBusinessSchema(): LocalBusinessSchema {
     currenciesAccepted: 'EUR',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Kruitmolen 28c',
-      postalCode: '1601 MC',
-      addressLocality: 'Enkhuizen',
+      streetAddress: BUSINESS_ADDRESS.street,
+      postalCode: BUSINESS_ADDRESS.postalCode,
+      addressLocality: BUSINESS_ADDRESS.city,
       addressRegion: 'Noord-Holland',
       addressCountry: 'NL'
     },

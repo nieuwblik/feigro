@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { contactFormSchema, type ContactFormData } from '@/lib/schemas/forms';
+import { BUSINESS_ADDRESS_LINE, BUSINESS_ADDRESS_MAPS_URL } from '@/lib/business-profile';
 import imgHero from '@/assets/dakreparatie-nederland-enkhuizen.webp';
 
 export default function Contact() {
@@ -156,10 +157,10 @@ export default function Contact() {
                   href: 'mailto:info@feigro.nl'
                 }, {
                   icon: MapPin,
-                  label: 'Locatie',
-                  value: 'Noord-Holland, Flevoland & Utrecht',
-                  sub: 'Actief in de Randstad',
-                  href: '#'
+                  label: 'Vestigingsadres',
+                  value: BUSINESS_ADDRESS_LINE,
+                  sub: 'Bekijk de route op Google Maps',
+                  href: BUSINESS_ADDRESS_MAPS_URL
                 }, {
                   icon: Clock,
                   label: 'Werktijden',
@@ -174,7 +175,14 @@ export default function Contact() {
                     </div>
                     <div className="min-w-0">
                       <p className="text-slate-400 text-[9px] md:text-[10px] uppercase tracking-widest font-bold mb-1">{item.label}</p>
-                      <a href={item.href} className="text-base md:text-xl text-slate-900 font-heading hover:text-brand-green transition-colors uppercase tracking-tight break-words">{item.value}</a>
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith('https://') ? '_blank' : undefined}
+                        rel={item.href.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                        className="text-base md:text-xl text-slate-900 font-heading hover:text-brand-green transition-colors uppercase tracking-tight break-words"
+                      >
+                        {item.value}
+                      </a>
                       <p className="text-slate-400 text-[10px] md:text-xs mt-1 font-light">{item.sub}</p>
                     </div>
                   </div>

@@ -30,4 +30,13 @@ describe('FEIGRO vestigingsgegevens', () => {
       'https://www.google.com/maps/search/?api=1&query=De%20Zwaan%2040%2C%201601%20MS%20Enkhuizen'
     );
   });
+  it('gebruikt het nieuwe adres in beide bedrijfsschema’s', () => {
+    for (const schema of [generateOrganizationSchema(), generateLocalBusinessSchema()]) {
+      expect(schema.address).toMatchObject({
+        streetAddress: 'De Zwaan 40',
+        postalCode: '1601 MS',
+        addressLocality: 'Enkhuizen'
+      });
+    }
+  });
 });

@@ -29,8 +29,10 @@ const SERVICES: Record<string, { name: string; text: string }> = {
   'vve-vastgoedbeheer': { name: 'VvE & vastgoedbeheer', text: 'Onderhoudsplannen en dakwerk voor complexen.' },
 };
 
-const WORK_PHOTOS = [
-  { src: fotoBrander, alt: 'Dakdekker van FEIGRO brandt bitumen dakbedekking op een plat dak' },
+type WorkPhoto = { src: string; alt: string; position?: string };
+
+const WORK_PHOTOS: WorkPhoto[] = [
+  { src: fotoBrander, alt: 'Dakdekker van FEIGRO brandt bitumen dakbedekking op een plat dak', position: '50% 18%' },
   { src: fotoWerk, alt: 'FEIGRO dakdekkers aan het werk op een plat dak' },
   { src: fotoReparatie, alt: 'Reparatie van dakbedekking door FEIGRO' },
   { src: fotoOnderhoud, alt: 'Onderhoud aan een plat dak door FEIGRO' },
@@ -61,6 +63,7 @@ export function LocationLanding({ location }: { location: LocationPage }) {
         ctaText=""
         ctaHref=""
         backgroundImage={location.heroImage}
+        objectPosition={location.heroImagePosition}
       />
 
       {/* Intro + lokaal */}
@@ -149,6 +152,7 @@ export function LocationLanding({ location }: { location: LocationPage }) {
                   alt={photo.alt}
                   loading="lazy"
                   decoding="async"
+                  style={photo.position ? { objectPosition: photo.position } : undefined}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
               </div>

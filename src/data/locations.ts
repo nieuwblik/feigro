@@ -25,6 +25,8 @@ export interface LocationPage {
   h1: string;
   heroSubtitle: string;
   heroImage: string;
+  /** Verticale uitsnede van de hero-foto, bijv. '50% 15%' zodat een hoofd in beeld blijft. */
+  heroImagePosition?: string;
   intro: LocationSection;
   local: LocationSection;
   /** Wijken en kernen waar we in en rond deze plaats werken. */
@@ -139,6 +141,7 @@ export const locations: LocationPage[] = [
     heroSubtitle:
       'Gevestigd aan De Zwaan in Enkhuizen. Uw dak wordt verzorgd door vakmensen uit de eigen stad.',
     heroImage: heroEnkhuizen,
+    heroImagePosition: '50% 15%',
     intro: {
       heading: 'Uw lokale dakdekker',
       paragraphs: [
@@ -184,6 +187,7 @@ export const locations: LocationPage[] = [
     heroSubtitle:
       'Over de dijk naar Flevoland: wij vernieuwen en onderhouden platte daken in alle wijken van Lelystad.',
     heroImage: heroLelystad,
+    heroImagePosition: '50% 12%',
     intro: {
       heading: 'Een stad vol platte daken',
       paragraphs: [
@@ -318,6 +322,7 @@ export const locations: LocationPage[] = [
     heroSubtitle:
       'Van houten Zaanse huizen tot flats en bedrijfspanden langs de Zaan: dakwerk dat tegen een stootje kan.',
     heroImage: heroZaandam,
+    heroImagePosition: '50% 25%',
     intro: {
       heading: 'Dakwerk in Zaandam en de Zaanstreek',
       paragraphs: [

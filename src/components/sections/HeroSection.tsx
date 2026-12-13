@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 interface HeroSectionProps extends HeroData {
   className?: string;
+  /** Verticale uitsnede van de achtergrondfoto, bijv. '50% 15%' zodat een hoofd in beeld blijft. */
+  objectPosition?: string;
 }
 export function HeroSection({
   title,
@@ -16,7 +18,8 @@ export function HeroSection({
   backgroundImage,
   highlightWordCount = 1,
   highlightPosition = 'end',
-  className
+  className,
+  objectPosition
 }: HeroSectionProps) {
   const words = title.split(' ');
 
@@ -35,6 +38,7 @@ export function HeroSection({
         src={backgroundImage}
         alt={title}
         className="w-full h-full object-cover opacity-30"
+        style={objectPosition ? { objectPosition } : undefined}
         loading="eager"
         fetchPriority="high"
       />

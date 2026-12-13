@@ -1,9 +1,10 @@
 import React, { useRef } from 'react';
 import { Link } from '@/lib/router-compat';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { FadeIn, ParallaxImage } from '@/components/ui/ParallaxImage';
 import { useCookieConsent } from '@/hooks/useCookieConsent';
+import { BUSINESS_ADDRESS_LINE, BUSINESS_ADDRESS_MAPS_URL, KVK_NUMBER } from '@/lib/business-profile';
 
 import footerImg1 from '@/assets/dakrenovatie-noordholland.webp';
 import footerImg2 from '@/assets/epdm-dakbedekking.webp';
@@ -185,6 +186,23 @@ export const Footer = () => {
               <a href="tel:+31613731303" className="text-slate-500 hover:text-brand-green transition-colors text-xs md:text-sm font-medium block">+31 6 13731303</a>
               <a href="mailto:info@feigro.nl" className="text-slate-500 hover:text-brand-green transition-colors text-[11px] font-medium block mt-1">info@feigro.nl</a>
             </div>
+
+            {/* Row 4: Adres, klikbaar naar Google Maps */}
+            <div>
+              <span className="text-slate-400 text-[9px] uppercase tracking-[0.2em] font-bold block mb-2">Adres</span>
+              <a
+                href={BUSINESS_ADDRESS_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group text-slate-500 hover:text-brand-green transition-colors text-xs md:text-sm font-medium flex items-start gap-1.5"
+              >
+                <MapPin size={13} className="mt-0.5 shrink-0 text-brand-green" aria-hidden="true" />
+                <span>
+                  {BUSINESS_ADDRESS_LINE}
+                  <span className="block text-[10px] font-normal text-slate-400 group-hover:text-brand-green transition-colors">Bekijk op Google Maps</span>
+                </span>
+              </a>
+            </div>
           </div>
         </FadeIn>
 
@@ -205,6 +223,9 @@ export const Footer = () => {
         <div className="flex flex-col items-center gap-3 md:flex-row md:gap-6">
           <p className="text-slate-400 text-[8px] md:text-[9px] uppercase tracking-[0.2em] md:tracking-[0.3em] font-medium text-center md:text-left">
             © {currentYear} FEIGRO DAKWERKEN — ALLE RECHTEN VOORBEHOUDEN
+          </p>
+          <p className="text-slate-400 text-[8px] md:text-[9px] uppercase tracking-[0.2em] md:tracking-[0.3em] font-medium text-center md:text-left">
+            KvK: {KVK_NUMBER}
           </p>
           {/* Toestemming intrekken moet net zo makkelijk zijn als geven; deze
               knop haalt de cookiebalk direct weer terug. */}
